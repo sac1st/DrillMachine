@@ -49,6 +49,7 @@ public class DrillingMachine {
 
     }
     public double getPrice(){
+
         return price;
     }
     public boolean isInexpensive(){
@@ -57,5 +58,33 @@ public class DrillingMachine {
         } else {
             return false;
         }
+    }
+    public double getPricePerWatt(){
+        return price/watt;
+    }
+    public boolean increasePriceByPercentage(double percentage) {
+        if (percentage < 0) {
+            return false;
+        }
+        if (percentage > 0) {
+            this.price = this.price * (1 + (percentage / 100));
+
+            if (price > 100) {
+                return true;
+            }
+        }
+        return false;
+    }
+    public boolean repair2(){
+        this.broken = false;
+        if (this.broken ==false){
+            return true;
+        }
+        return false;
+    }
+    public String getInfo(){
+        int act = 2026-age;
+        String m = "diese überzeugende Machine"+name+"wurde in"+act+"gebaut,ihre Leistung ist"+watt+"und kostet"+price;
+        return m;
     }
 }
